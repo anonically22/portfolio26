@@ -1,0 +1,14 @@
+{
+  "id": "quire",
+  "slug": "quire",
+  "title": "Quire",
+  "subtitle": "Editorial note-taking suite",
+  "client": "Open Source",
+  "role": "Frontend Engineer",
+  "timeline": "2024",
+  "technologies": ["React", "Framer Motion"],
+  "overview": "Architectural placeholder overview for Quire project.",
+  "challenge": "Architectural placeholder for project challenges.",
+  "solution": "Architectural placeholder for project solution.",
+  "metrics": []
+}

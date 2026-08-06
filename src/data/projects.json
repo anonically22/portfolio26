@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "slug": "substrack",
+    "title": "SubsTrack",
+    "subtitle": "Subscription management platform",
+    "year": "2025",
+    "category": "Web Application",
+    "content": "substrack.json",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "slug": "quire",
+    "title": "Quire",
+    "subtitle": "Editorial note-taking suite",
+    "year": "2024",
+    "category": "Desktop App",
+    "content": "quire.json",
+    "featured": true
+  },
+  {
+    "id": 3,
+    "slug": "wellness",
+    "title": "Wellness OS",
+    "subtitle": "Health tracking ecosystem",
+    "year": "2024",
+    "category": "Mobile & Web",
+    "content": "wellness.json",
+    "featured": false
+  }
+]

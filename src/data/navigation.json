@@ -1,0 +1,6 @@
+[
+  { "id": "home", "label": "Index", "path": "/" },
+  { "id": "projects", "label": "Projects", "path": "/projects" },
+  { "id": "research", "label": "Research", "path": "/research" },
+  { "id": "contact", "label": "Contact", "path": "/contact" }
+]
