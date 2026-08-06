@@ -2,19 +2,16 @@ import React from 'react';
 import socialsData from '../../data/socials.json';
 import siteData from '../../data/site.json';
 
-/**
- * Footer component placeholder.
- * Architecture: Social links loaded dynamically from socials.json.
- */
 export default function Footer() {
   return (
-    <footer className="py-12 border-t border-border text-xs text-muted mt-auto">
-      {/* Footer Placeholder Architecture */}
-      <div className="flex justify-between items-center max-w-5xl mx-auto px-6">
+    <footer className="py-12 text-sm opacity-60 mt-auto">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-4 max-w-5xl mx-auto px-6">
         <span>© {new Date().getFullYear()} {siteData.author}</span>
-        <div className="flex gap-4">
+        <div className="flex gap-6">
           {socialsData.map((social) => (
-            <span key={social.id}>{social.label}</span>
+            <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" className="hover:opacity-70 transition-opacity">
+              {social.label}
+            </a>
           ))}
         </div>
       </div>
