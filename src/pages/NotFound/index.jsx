@@ -1,6 +1,6 @@
 import React from 'react';
-import Container from '../../components/layout/Container.jsx';
-import Section from '../../components/layout/Section.jsx';
+import Container from '../../components/common/Container.jsx';
+import Section from '../../components/common/Section.jsx';
 import SEO from '../../components/common/SEO.jsx';
 
 /**

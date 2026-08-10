@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "company": "Freelance",
+    "role": "Frontend Engineer & Product Designer",
+    "period": "2024 — Present",
+    "description": "Designing and building end-to-end digital products for independent clients. Focused on editorial UI systems, design-to-code workflows, and performance-first frontend architecture.",
+    "tags": ["React", "Figma", "Tailwind CSS", "Vite"]
+  },
+  {
+    "id": 2,
+    "company": "Open Source",
+    "role": "Contributor",
+    "period": "2023 — Present",
+    "description": "Active contributor to design system tooling and frontend framework documentation. Focused on accessibility, component API design, and developer experience.",
+    "tags": ["Component Libraries", "Accessibility", "DX"]
+  },
+  {
+    "id": 3,
+    "company": "University Projects",
+    "role": "Lead Developer & Designer",
+    "period": "2022 — 2024",
+    "description": "Led cross-functional teams on full-stack projects during academic tenure. Delivered production-grade web applications with emphasis on clean architecture and team collaboration.",
+    "tags": ["Team Lead", "Full Stack", "Agile"]
+  }
+]

@@ -3,7 +3,27 @@
     "id": 1,
     "slug": "design-systems-scale",
     "title": "Scaling Design Tokens Across React Codebases",
-    "date": "2025",
-    "readingTime": "5 min read"
+    "date": "Jan 2025",
+    "readingTime": "5 min read",
+    "category": "Engineering",
+    "summary": "How to maintain a living design system that doesn't drift from the components that consume it."
+  },
+  {
+    "id": 2,
+    "slug": "editorial-typography-web",
+    "title": "The Case for Editorial Typography on the Web",
+    "date": "Nov 2024",
+    "readingTime": "7 min read",
+    "category": "Design",
+    "summary": "Why light-weight type at large scale is more readable and premium than bold display headings."
+  },
+  {
+    "id": 3,
+    "slug": "vite-module-federation",
+    "title": "Micro-Frontends with Vite Module Federation",
+    "date": "Sep 2024",
+    "readingTime": "9 min read",
+    "category": "Architecture",
+    "summary": "Practical patterns for splitting a large React monolith into independently deployable UI modules."
   }
 ]

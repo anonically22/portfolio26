@@ -5,7 +5,7 @@ import React from 'react';
  */
 export default function Container({ children, className = '' }) {
   return (
-    <div className={`max-w-5xl mx-auto px-6 w-full ${className}`}>
+    <div className={`max-w-5xl mx-auto px-sm md:px-md w-full ${className}`}>
       {children}
     </div>
   );

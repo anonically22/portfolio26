@@ -1,7 +1,14 @@
 {
-  "title": "Portfolio Architecture",
-  "author": "Designer & Software Engineer",
-  "role": "Frontend Architect & Product Engineer",
+  "name": "Anirbaan Sarkar",
+  "title": "Portfolio",
+  "author": "Anirbaan Sarkar",
+  "role": "Design-First Developer",
+  "headline": "Design-First\nDeveloper.",
+  "tagline": "Building interfaces that feel as good as they look — at the intersection of thoughtful engineering and editorial craft.",
   "description": "Personal portfolio exploring clean typography, minimal design, and scalable frontend systems.",
-  "url": "https://example.com"
+  "email": "hello@anirbaansarkar.com",
+  "location": "Kolkata, India",
+  "url": "https://anirbaansarkar.com",
+  "available": true,
+  "availableText": "Open to new opportunities"
 }

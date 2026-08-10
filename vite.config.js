@@ -12,7 +12,7 @@ export default defineConfig({
   },
   server: {
     watch: {
-      ignored: ['**/public/**'],
+      ignored: ['**/public/**', '**/*.md', '**/*.txt', '**/.git/**'],
     },
   },
 });

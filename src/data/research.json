@@ -2,8 +2,17 @@
   {
     "id": 1,
     "slug": "micro-frontends-2026",
-    "title": "Micro Frontends Architecture",
-    "date": "2026",
-    "summary": "Exploration of modern bundle splitting techniques."
+    "title": "Micro Frontends Architecture in 2026",
+    "date": "Mar 2026",
+    "category": "Architecture",
+    "summary": "Exploration of modern bundle splitting and Vite Module Federation techniques at scale."
+  },
+  {
+    "id": 2,
+    "slug": "framer-motion-editorial",
+    "title": "Framer Motion for Editorial Interfaces",
+    "date": "Feb 2026",
+    "category": "Animation",
+    "summary": "Crafting calm, purposeful motion that enhances reading rather than distracting from it."
   }
 ]

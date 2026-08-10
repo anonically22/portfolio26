@@ -1,46 +1,31 @@
 import projectsIndex from '../data/projects.json';
 
-// Dynamically import all project content files using Vite's glob import
-const projectContentFiles = import.meta.glob('../content/projects/*.json', { eager: true });
+/**
+ * contentLoader — reads projects directly from projects.json.
+ *
+ * All project data (description, gallery, links, tools, role) lives in
+ * src/data/projects.json. No separate per-project content files needed.
+ * Adding a project = adding one object to projects.json.
+ */
 
 /**
- * Retrieves the full list of projects merged with index metadata.
+ * Returns all projects.
  */
 export function getAllProjects() {
-  return projectsIndex.map((indexItem) => {
-    const matchedPath = Object.keys(projectContentFiles).find((path) =>
-      path.endsWith(indexItem.content)
-    );
-    const content = matchedPath ? projectContentFiles[matchedPath].default || projectContentFiles[matchedPath] : {};
-    return {
-      ...indexItem,
-      ...content,
-    };
-  });
+  return projectsIndex;
 }
 
 /**
- * Retrieves a single project merged data by its slug.
- * @param {string} slug 
+ * Returns a single project by slug, or null if not found.
+ * @param {string} slug
  */
 export function getProjectBySlug(slug) {
-  const indexItem = projectsIndex.find((p) => p.slug === slug);
-  if (!indexItem) return null;
-
-  const matchedPath = Object.keys(projectContentFiles).find((path) =>
-    path.endsWith(indexItem.content)
-  );
-  const content = matchedPath ? projectContentFiles[matchedPath].default || projectContentFiles[matchedPath] : {};
-
-  return {
-    ...indexItem,
-    ...content,
-  };
+  return projectsIndex.find((p) => p.slug === slug) ?? null;
 }
 
 /**
- * Retrieves featured projects.
+ * Returns only featured projects.
  */
 export function getFeaturedProjects() {
-  return getAllProjects().filter((p) => p.featured);
+  return projectsIndex.filter((p) => p.featured);
 }

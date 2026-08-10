@@ -1,30 +1,47 @@
 import React from 'react';
-import Heading from '../common/Heading.jsx';
+import { motion } from 'framer-motion';
+import { fadeInUp } from '../../animations/fade.js';
+import siteData from '../../data/site.json';
 
+/**
+ * About — Oversized typographic statement section.
+ * Typography-first design: massive viewport-relative display type carries the visual weight.
+ */
 export default function About() {
   return (
-    <div className="flex flex-col gap-12">
-      <Heading title="About" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div className="flex flex-col gap-6">
-          <p className="text-lg opacity-80 max-w-md">
-            About description placeholder. This area will contain a brief introduction or bio about the author, their background, and current focus.
-          </p>
-          <div className="grid grid-cols-2 gap-4 mt-6">
-            <div className="flex flex-col">
-              <span className="text-2xl font-medium">05+</span>
-              <span className="text-sm opacity-60">Years Experience</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-2xl font-medium">20+</span>
-              <span className="text-sm opacity-60">Projects</span>
-            </div>
-          </div>
-        </div>
-        <div className="aspect-[4/5] bg-neutral-800 rounded md:ml-auto w-full md:w-3/4 flex items-center justify-center">
-          <span className="opacity-30 text-sm">Portrait Placeholder</span>
+    <motion.div
+      className="flex flex-col gap-lg py-xl w-full"
+      variants={fadeInUp}
+      initial="initial"
+      whileInView="animate"
+      viewport={{ once: true, margin: '-100px' }}
+    >
+      {/* Oversized role statement */}
+      <h2
+        className="font-display font-light leading-none tracking-tight text-text-primary"
+        style={{ fontSize: 'clamp(52px, 10vw, 120px)', letterSpacing: '-0.04em' }}
+      >
+        <span className="block">DESIGN</span>
+        <span className="block">FIRST</span>
+        <span className="block text-text-muted">DEVELOPER</span>
+      </h2>
+
+      {/* Statement body */}
+      <div className="flex flex-col md:flex-row md:justify-between gap-md border-t border-border pt-md">
+        <p className="text-body-lg text-text-secondary font-light max-w-lg leading-relaxed">
+          I build interfaces that bridge the gap between a designer's vision and engineering precision.
+          Every decision — typographic, spatial, interactive — is intentional.
+        </p>
+
+        <div className="flex flex-col gap-sm shrink-0 md:text-right">
+          <span className="text-label-sm text-text-muted tracking-widest uppercase">Specialties</span>
+          <ul className="flex flex-col gap-1 text-body-sm text-text-secondary font-light">
+            <li>React · Vite · TypeScript</li>
+            <li>Framer Motion · CSS Architecture</li>
+            <li>Figma · Design Systems</li>
+          </ul>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -1,44 +1,33 @@
 import React from 'react';
-import Container from '../../components/layout/Container.jsx';
-import Section from '../../components/layout/Section.jsx';
 import SEO from '../../components/common/SEO.jsx';
-
 import Hero from '../../components/home/Hero.jsx';
-import SelectedWork from '../../components/home/SelectedWork.jsx';
-import About from '../../components/home/About.jsx';
-import Research from '../../components/home/Research.jsx';
+import WorkGrid from '../../components/home/WorkGrid.jsx';
 import Photography from '../../components/home/Photography.jsx';
-import Contact from '../../components/home/Contact.jsx';
+import siteData from '../../data/site.json';
 
+/**
+ * Home — the full one-scroll experience.
+ * Sections: Hero → Work → Photography → Contact (Footer)
+ * Tone drifts from technical/professional at top to personal/photographic below.
+ */
 export default function Home() {
   return (
     <>
-      <SEO title="Index" />
-      <Container>
-        <Hero 
-          headline="Frontend Architect & Product Engineer" 
-          subheadline="Crafting resilient interfaces and scalable systems."
-          description="Currently exploring the intersection of clean typography, minimal design, and modern frontend architecture."
-        />
-        
-        <Section>
-          <SelectedWork />
-        </Section>
-        
-        <Section>
-          <About />
-        </Section>
-        
-        <Section>
-          <Research />
-        </Section>
-        
-        <Section>
-          <Photography />
-        </Section>
-        
-        <Contact />
-      </Container>
+      <SEO
+        title={`${siteData.name} — ${siteData.role}`}
+        description={siteData.description}
+      />
+
+      {/* ① Hero — split type + image */}
+      <Hero />
+
+      {/* ② Work — JSON-driven project grid, id="work" for nav anchor */}
+      <WorkGrid />
+
+      {/* ③ Photography — transition zone + photo grid, id="photography" for nav anchor */}
+      <Photography />
+
+      {/* ④ Contact / Footer — id="contact" is set on Footer itself */}
     </>
   );
 }

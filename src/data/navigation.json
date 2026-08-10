@@ -1,6 +1,5 @@
 [
-  { "id": "home", "label": "Index", "path": "/" },
-  { "id": "projects", "label": "Projects", "path": "/projects" },
-  { "id": "research", "label": "Research", "path": "/research" },
-  { "id": "contact", "label": "Contact", "path": "/contact" }
+  { "id": "work",        "label": "Work",        "href": "#work" },
+  { "id": "photography", "label": "Photography", "href": "#photography" },
+  { "id": "contact",     "label": "Contact",     "href": "#contact" }
 ]

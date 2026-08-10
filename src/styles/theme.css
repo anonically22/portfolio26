@@ -1,0 +1,88 @@
+@layer base {
+  :root {
+    /* ─────────────────────────────────────────────
+       Frosted Fern — Primitive Palette
+    ───────────────────────────────────────────── */
+    --color-fern-dark:  #748469;
+    --color-fern-sage:  #ABB290;
+    --color-fern-mist:  #AAC1B1;
+    --color-fern-peach: #F9EAD7;
+    --color-fern-cream: #F6F6EE;
+
+    /* Legacy Sage / Slate (kept for existing components) */
+    --color-sage-50:  #DCE4DA;
+    --color-sage-100: #AAC1B1;
+    --color-sage-200: #748469;
+
+    --color-slate-50:  #DEE6E9;
+    --color-slate-100: #9FB5C4;
+    --color-slate-200: #75909C;
+
+    /* Neutral (Paper tones) */
+    --color-neutral-0:   #FCFBF8;
+    --color-neutral-50:  #F6F6EE;  /* ← fern-cream */
+    --color-neutral-100: #F9EAD7;  /* ← fern-peach */
+    --color-neutral-300: #C8C9BE;
+    --color-neutral-600: #7A8070;
+    --color-neutral-700: #4E5248;
+    --color-neutral-900: #1E2018;
+
+    /* Status Colors */
+    --color-success: #6D8A63;
+    --color-warning: #C8A45B;
+    --color-error:   #B96565;
+    --color-info:    #6F8FA8;
+
+    /* ─────────────────────────────────────────────
+       Semantic Color Tokens — Frosted Fern wired in
+    ───────────────────────────────────────────── */
+    --background:   var(--color-fern-cream);   /* #F6F6EE */
+    --surface:      var(--color-neutral-0);    /* #FCFBF8 */
+    --surface-alt:  var(--color-fern-peach);   /* #F9EAD7 */
+
+    --text-primary:   var(--color-neutral-900);
+    --text-secondary: var(--color-neutral-700);
+    --text-muted:     var(--color-neutral-600);
+
+    --border: var(--color-neutral-300);
+
+    --accent-primary:   var(--color-fern-dark); /* #748469 */
+    --accent-secondary: var(--color-fern-mist); /* #AAC1B1 */
+
+    /* ─────────────────────────────────────────────
+       Typography Tokens
+       Swap --font-display or --font-body here to
+       change the whole site's typeface in one line.
+    ───────────────────────────────────────────── */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', system-ui, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    /* ─────────────────────────────────────────────
+       Spacing Tokens
+    ───────────────────────────────────────────── */
+    --spacing-xs: 8px;
+    --spacing-sm: 18px;
+    --spacing-md: 36px;
+    --spacing-lg: 60px;
+    --spacing-xl: 90px;
+
+    /* ─────────────────────────────────────────────
+       Radius Tokens
+    ───────────────────────────────────────────── */
+    --radius-none: 0px;
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   16px;
+    --radius-full: 9999px;
+
+    /* ─────────────────────────────────────────────
+       Shadow Tokens (Flat design — no shadows)
+    ───────────────────────────────────────────── */
+    --shadow-none: none;
+    --shadow-sm:   none;
+    --shadow-md:   none;
+    --shadow-lg:   none;
+  }
+}
