@@ -16,7 +16,7 @@ const NAV_LINKS = [
 ]
 
 /**
- * Footer — social links, site nav, live IST clock (structure ready, content TBD).
+ * Footer — social links, site nav, live IST clock (Frosted Fern styling).
  */
 export default function Footer() {
   const [istTime, setIstTime] = useState('')
@@ -41,44 +41,45 @@ export default function Footer() {
   return (
     <footer
       id="site-footer"
-      className="border-t border-neutral-800/60 bg-neutral-950 px-6 py-10"
+      className="bg-[var(--color-ink)] text-[var(--color-paper)] px-6 py-10"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-[var(--color-fern-mist)]/20 pt-12">
         {/* Brand + clock */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-4">
           <Link
             to="/"
-            className="text-sm font-semibold text-neutral-100 hover:text-white transition-colors duration-150"
+            className="text-lg font-medium tracking-tight hover:text-[var(--color-fern-mist)] transition-colors duration-150"
           >
             Anirbaan Sarkar
           </Link>
           {istTime && (
             <span
               id="footer-ist-clock"
-              className="text-xs text-neutral-500 font-mono tabular-nums"
+              className="text-xs text-[var(--color-fern-mist)]/60 font-mono tabular-nums uppercase"
               title="Current time in IST"
             >
-              {istTime} IST
+              {istTime} / INDIA_IST
             </span>
           )}
         </div>
 
         {/* Nav */}
-        <nav aria-label="Footer navigation" className="flex flex-col gap-2">
-          {NAV_LINKS.map(({ label, to }) => (
+        <nav aria-label="Footer navigation" className="flex flex-col gap-3 font-mono text-sm">
+          {NAV_LINKS.map(({ label, to }, idx) => (
             <Link
               key={to}
               to={to}
               id={`footer-nav-${label.toLowerCase()}`}
-              className="text-sm text-neutral-500 hover:text-neutral-200 transition-colors duration-150 w-fit"
+              className="text-[var(--color-paper)]/70 hover:text-[var(--color-fern-mist)] transition-colors duration-150 w-fit flex items-center gap-2"
             >
-              {label}
+              <span className="opacity-50">0{idx + 1}_</span>
+              {label.toUpperCase()}
             </Link>
           ))}
         </nav>
 
         {/* Socials */}
-        <div className="flex items-start gap-4">
+        <div className="flex flex-col gap-3 font-mono text-sm">
           {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => (
             <a
               key={id}
@@ -87,17 +88,21 @@ export default function Footer() {
               aria-label={label}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-neutral-500 hover:text-neutral-200 transition-colors duration-150"
+              className="text-[var(--color-paper)]/70 hover:text-[var(--color-fern-mist)] transition-colors duration-150 flex items-center gap-2"
             >
               <Icon className="w-4 h-4" />
+              {label.toUpperCase()}
             </a>
           ))}
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-neutral-800/40">
-        <p className="text-xs text-neutral-600">
-          © {new Date().getFullYear()} Anirbaan Sarkar. All rights reserved.
+      <div className="max-w-5xl mx-auto mt-16 pt-6 border-t border-[var(--color-fern-mist)]/20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-[var(--color-paper)]/40">
+        <p>
+          © {new Date().getFullYear()} ANIRBAAN SARKAR. ALL RIGHTS RESERVED.
+        </p>
+        <p>
+          DESIGN SYSTEM: FROSTED FERN
         </p>
       </div>
     </footer>
