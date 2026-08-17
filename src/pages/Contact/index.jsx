@@ -1,23 +1,19 @@
-import React from 'react';
-import Container from '../../components/common/Container.jsx';
-import Section from '../../components/common/Section.jsx';
-import SEO from '../../components/common/SEO.jsx';
-
 /**
- * Contact Page Placeholder (Phase 1 Architecture).
+ * Contact — contact form or direct links.
+ * Phase 0: shell only.
+ *
+ * Will contain:
+ * - Contact form OR direct links: email, LinkedIn, GitHub
+ * - May merge into footer as a footer-anchored section (decision deferred)
  */
 export default function Contact() {
   return (
-    <>
-      <SEO title="Contact" description="Get in touch for collaborations and inquiries." />
-      <Container>
-        <Section>
-          <div className="py-12 border border-dashed border-neutral-800 p-8 rounded text-center">
-            <h1 className="text-xl font-medium tracking-tight">Contact Architecture Placeholder</h1>
-            <p className="text-sm text-muted mt-2">Phase 1 Foundation Ready</p>
-          </div>
-        </Section>
-      </Container>
-    </>
-  );
+    <section id="contact" className="px-6 py-24 max-w-7xl mx-auto">
+      <h1 className="text-4xl font-bold text-neutral-100">Contact</h1>
+      <p className="mt-4 text-neutral-500 text-sm">
+        Phase 0 shell. Contact form or direct links (email, LinkedIn, GitHub) go here.
+        May merge into footer — decision deferred to later phase.
+      </p>
+    </section>
+  )
 }

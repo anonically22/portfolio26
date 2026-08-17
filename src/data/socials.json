@@ -1,6 +1,0 @@
-[
-  { "id": "github",   "label": "GitHub",   "url": "https://github.com/anirbaansarkar" },
-  { "id": "linkedin", "label": "LinkedIn", "url": "https://linkedin.com/in/anirbaansarkar" },
-  { "id": "twitter",  "label": "X",        "url": "https://x.com/anirbaansarkar" },
-  { "id": "email",    "label": "Email",    "url": "mailto:hello@anirbaansarkar.com" }
-]

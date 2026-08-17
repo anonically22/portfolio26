@@ -1,109 +1,105 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { fadeInUp } from '../../animations/fade.js';
-import socialsData from '../../data/socials.json';
-import siteData from '../../data/site.json';
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { GitFork, ExternalLink, Mail } from 'lucide-react'
+
+const SOCIAL_LINKS = [
+  { id: 'footer-github', label: 'GitHub', href: 'https://github.com/anirbaansarkar', icon: GitFork },
+  { id: 'footer-linkedin', label: 'LinkedIn', href: 'https://linkedin.com/in/anirbaansarkar', icon: ExternalLink },
+  { id: 'footer-email', label: 'Email', href: 'mailto:hello@anirbaan.com', icon: Mail },
+]
+
+const NAV_LINKS = [
+  { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+]
 
 /**
- * Footer — Contact section + global footer.
- * id="contact" makes it the anchor target for the nav "Contact" link.
- * SHOW_BANNER flip is the only step between this build and going live.
+ * Footer — social links, site nav, live IST clock (structure ready, content TBD).
  */
 export default function Footer() {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [istTime, setIstTime] = useState('')
+
+  useEffect(() => {
+    const update = () => {
+      setIstTime(
+        new Date().toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        })
+      )
+    }
+    update()
+    const id = setInterval(update, 1000)
+    return () => clearInterval(id)
+  }, [])
 
   return (
-    <footer id="contact" className="bg-text-primary text-surface mt-auto pt-xl pb-md px-sm md:px-md">
-      <div className="w-full max-w-5xl mx-auto flex flex-col gap-xl">
-
-        {/* ── CTA Headline ── */}
-        <motion.div
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: '-60px' }}
-        >
-          <a
-            href={`mailto:${siteData.email}`}
-            className="block group"
-            aria-label={`Send email to ${siteData.email}`}
+    <footer
+      id="site-footer"
+      className="border-t border-neutral-800/60 bg-neutral-950 px-6 py-10"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8">
+        {/* Brand + clock */}
+        <div className="flex flex-col gap-2">
+          <Link
+            to="/"
+            className="text-sm font-semibold text-neutral-100 hover:text-white transition-colors duration-150"
           >
-            <h2
-              className="font-display font-normal leading-none tracking-tight group-hover:opacity-80 transition-opacity duration-300"
-              style={{ fontSize: 'clamp(40px, 8vw, 110px)' }}
+            Anirbaan Sarkar
+          </Link>
+          {istTime && (
+            <span
+              id="footer-ist-clock"
+              className="text-xs text-neutral-500 font-mono tabular-nums"
+              title="Current time in IST"
             >
-              Let's work<br />
-              <span className="italic opacity-70">together.</span>
-              <span className="inline-block ml-4 text-[0.4em] align-top translate-y-2 opacity-60 group-hover:translate-x-2 transition-transform duration-300">
-                ↗
-              </span>
-            </h2>
-          </a>
-          <p className="mt-md text-body-md opacity-50 font-light">
-            {siteData.email}
-          </p>
-        </motion.div>
-
-        {/* ── Footer links ── */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 text-caption border-t border-surface/10 pt-lg">
-
-          {/* Site links */}
-          <div className="flex flex-col gap-2 opacity-60">
-            <a
-              href="#hero"
-              onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="hover:opacity-100 transition-opacity tracking-widest uppercase"
-            >
-              Home
-            </a>
-            <a
-              href="#work"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="hover:opacity-100 transition-opacity tracking-widest uppercase"
-            >
-              Work
-            </a>
-            <a
-              href="#photography"
-              onClick={(e) => { e.preventDefault(); document.querySelector('#photography')?.scrollIntoView({ behavior: 'smooth' }); }}
-              className="hover:opacity-100 transition-opacity tracking-widest uppercase"
-            >
-              Photography
-            </a>
-          </div>
-
-          {/* Back to top */}
-          <button
-            onClick={scrollToTop}
-            className="opacity-50 hover:opacity-100 transition-opacity flex flex-col gap-1 md:text-center cursor-pointer"
-            aria-label="Back to top"
-          >
-            <span className="tracking-widest uppercase">Back to top</span>
-            <div className="h-px w-full bg-surface/30" />
-          </button>
-
-          {/* Socials */}
-          <div className="flex flex-col md:flex-row gap-4 opacity-60">
-            {socialsData.map((social) => (
-              <a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-100 transition-opacity tracking-widest uppercase"
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
+              {istTime} IST
+            </span>
+          )}
         </div>
 
-        {/* ── Copyright ── */}
-        <div className="w-full border-t border-surface/10 pt-4 flex justify-between text-label-sm opacity-30">
-          <span>© {new Date().getFullYear()} {siteData.author}</span>
-          <span>Built with intention.</span>
+        {/* Nav */}
+        <nav aria-label="Footer navigation" className="flex flex-col gap-2">
+          {NAV_LINKS.map(({ label, to }) => (
+            <Link
+              key={to}
+              to={to}
+              id={`footer-nav-${label.toLowerCase()}`}
+              className="text-sm text-neutral-500 hover:text-neutral-200 transition-colors duration-150 w-fit"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Socials */}
+        <div className="flex items-start gap-4">
+          {SOCIAL_LINKS.map(({ id, label, href, icon: Icon }) => (
+            <a
+              key={id}
+              id={id}
+              href={href}
+              aria-label={label}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-neutral-500 hover:text-neutral-200 transition-colors duration-150"
+            >
+              <Icon className="w-4 h-4" />
+            </a>
+          ))}
         </div>
       </div>
+
+      <div className="max-w-7xl mx-auto mt-8 pt-6 border-t border-neutral-800/40">
+        <p className="text-xs text-neutral-600">
+          © {new Date().getFullYear()} Anirbaan Sarkar. All rights reserved.
+        </p>
+      </div>
     </footer>
-  );
+  )
 }

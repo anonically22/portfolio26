@@ -1,43 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
 # Dependencies
-node_modules/
-.pnpm-store/
+node_modules
+dist
+dist-ssr
+*.local
 
-# Production builds
-dist/
-dist-ssr/
-build/
-
-# Local Environment & Secrets
+# Environment variables
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-*.log
-
-# Editor & System Files
-.DS_Store
-Thumbs.db
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea/
+.idea
+.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
-# Diagnostic & Cache
-.eslintcache
-.stylelintcache
-*.tsbuildinfo
-
-idea.md
-roshan-sahu.com-design.md
-design-principles.md
+# Planning & Scratch
+plan/
+plan

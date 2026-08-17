@@ -1,66 +1,94 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import navigationData from '../../data/navigation.json';
-import siteData from '../../data/site.json';
+import { useState, useEffect } from 'react'
+import { NavLink, Link } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
+
+const NAV_LINKS = [
+  { label: 'Home', to: '/' },
+  { label: 'Work', to: '/work' },
+  { label: 'Services', to: '/services' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'About me', to: '/about' },
+  { label: 'Contact', to: '/contact' },
+]
 
 /**
- * Navbar — minimal anchor-scroll nav for the single-page experience.
- * Links drive smooth scrolling to sections on the Home page.
- * Scroll-aware: subtle background appears after 40px.
+ * Navbar — fixed top bar with full-screen overlay nav (Phase 0 structure).
+ * Overlay interaction/animation is a Phase 2 concern.
  */
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [overlayOpen, setOverlayOpen] = useState(false)
 
+  // Lock body scroll while overlay is open
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleAnchorClick = (e, href) => {
-    if (!href.startsWith('#')) return;
-    e.preventDefault();
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (overlayOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
     }
-  };
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [overlayOpen])
+
+  const closeOverlay = () => setOverlayOpen(false)
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className={`sticky top-0 z-40 w-full border-b transition-colors duration-300 ${
-        scrolled
-          ? 'bg-background/95 backdrop-blur-sm border-border'
-          : 'bg-background border-transparent'
-      }`}
-    >
-      <div className="max-w-5xl mx-auto px-sm md:px-md py-sm flex items-center justify-between">
-        {/* Wordmark */}
+    <>
+      {/* Top bar */}
+      <header
+        id="navbar"
+        className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 py-4 border-b border-neutral-800/60 bg-neutral-950/80 backdrop-blur-md"
+      >
         <Link
           to="/"
-          className="text-label-lg text-text-primary tracking-wide hover:text-text-secondary transition-colors duration-200"
+          id="navbar-logo"
+          className="text-sm font-semibold tracking-tight text-neutral-100 hover:text-white transition-colors duration-150"
+          onClick={closeOverlay}
         >
-          {siteData.name}
+          Anirbaan Sarkar
         </Link>
 
-        {/* Anchor navigation */}
-        <nav className="flex items-center gap-md" aria-label="Main navigation">
-          {navigationData.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              onClick={(e) => handleAnchorClick(e, item.href)}
-              className="text-label-md text-text-muted hover:text-text-primary transition-colors duration-200"
+        <button
+          id="navbar-menu-toggle"
+          onClick={() => setOverlayOpen((v) => !v)}
+          aria-label={overlayOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={overlayOpen}
+          aria-controls="nav-overlay"
+          className="p-2 rounded-md text-neutral-400 hover:text-neutral-100 hover:bg-neutral-800 transition-colors duration-150"
+        >
+          {overlayOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </header>
+
+      {/* Full-screen overlay */}
+      {overlayOpen && (
+        <nav
+          id="nav-overlay"
+          role="navigation"
+          aria-label="Site navigation"
+          className="fixed inset-0 z-30 bg-neutral-950/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 pt-20"
+        >
+          {NAV_LINKS.map(({ label, to }) => (
+            <NavLink
+              key={to}
+              to={to}
+              id={`nav-link-${label.toLowerCase().replace(/\s+/g, '-')}`}
+              onClick={closeOverlay}
+              className={({ isActive }) =>
+                [
+                  'text-3xl sm:text-4xl font-semibold tracking-tight transition-colors duration-150',
+                  isActive
+                    ? 'text-neutral-100'
+                    : 'text-neutral-500 hover:text-neutral-200',
+                ].join(' ')
+              }
+              end={to === '/'}
             >
-              {item.label}
-            </a>
+              {label}
+            </NavLink>
           ))}
         </nav>
-      </div>
-    </motion.header>
-  );
+      )}
+    </>
+  )
 }

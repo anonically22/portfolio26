@@ -1,33 +1,24 @@
-import React from 'react';
-import SEO from '../../components/common/SEO.jsx';
-import Hero from '../../components/home/Hero.jsx';
-import WorkGrid from '../../components/home/WorkGrid.jsx';
-import Photography from '../../components/home/Photography.jsx';
-import siteData from '../../data/site.json';
-
 /**
- * Home — the full one-scroll experience.
- * Sections: Hero → Work → Photography → Contact (Footer)
- * Tone drifts from technical/professional at top to personal/photographic below.
+ * Home — Landing/Hero page.
+ * Phase 0: shell only.
+ *
+ * Will contain:
+ * - Hero (identity statement, punny/playful tone)
+ * - Preview strip: Flagship Projects (2–3 teaser cards → /work/projects)
+ * - Preview strip: Playground (teaser → /work/playground)
+ * - Preview strip: Publications (teaser → /work/publications)
+ * - Hobbies/Philosophy teaser
+ * - About teaser → /about
  */
 export default function Home() {
   return (
-    <>
-      <SEO
-        title={`${siteData.name} — ${siteData.role}`}
-        description={siteData.description}
-      />
-
-      {/* ① Hero — split type + image */}
-      <Hero />
-
-      {/* ② Work — JSON-driven project grid, id="work" for nav anchor */}
-      <WorkGrid />
-
-      {/* ③ Photography — transition zone + photo grid, id="photography" for nav anchor */}
-      <Photography />
-
-      {/* ④ Contact / Footer — id="contact" is set on Footer itself */}
-    </>
-  );
+    <section id="home" className="px-6 py-24 max-w-7xl mx-auto">
+      <h1 className="text-4xl font-bold text-neutral-100">
+        Home — Hero
+      </h1>
+      <p className="mt-4 text-neutral-500 text-sm">
+        Phase 0 shell. Identity statement, project previews, and section teasers go here.
+      </p>
+    </section>
+  )
 }

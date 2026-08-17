@@ -1,58 +1,16 @@
-# Portfolio 26
+# React + Vite
 
-A timeless, editorial-style personal portfolio website. 
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-The goal of this project is to build a minimal, calm, intentional, and highly typographic personal website. The implementation focuses on being production-ready, modular, maintainable, and easily extensible over the next several years.
+Currently, two official plugins are available:
 
-## Tech Stack
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- **React JS** (Vanilla React, no TypeScript)
-- **Tailwind CSS** for minimal, atomic styling
-- **Framer Motion** for subtle and intentional animations
-- **React Router DOM** for routing
-- **JSON-based content architecture** (Data-driven approach avoiding hardcoded content)
+## React Compiler
 
-## Design Philosophy
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-The aesthetic principles guiding the design are:
-- Editorial
-- Minimal
-- Typography-first
-- Whitespace-heavy
-- Calm
-- Premium
-- Timeless
+## Expanding the Oxlint configuration
 
-*Avoids glassmorphism, excessive gradients, neon colors, unnecessary animations, oversized shadows, and template-like UI.*
-
-## Architecture
-
-This project is structured for high scalability.
-
-- **Content Architecture**: Everything possible (navigation, projects, research, social links, SEO, skills) is loaded from JSON.
-- **Projects**: Each project is data-driven via a central `projects.json` mapping to individual JSON files inside `src/content/projects/`, ensuring the site naturally grows without needing route or component modifications.
-- **Photography**: Prepared for handling an expanding gallery structurally within `public/photos/`.
-- **Motion**: A dedicated `src/animations/` folder will act as the single source of truth for motion variants to maintain consistent and intentional animations.
-
-## Getting Started
-
-First, ensure you have the required dependencies installed:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-## Contributing Guidelines
-
-- **No automated destructive actions:** Deletions, renaming, and overwrites of core files must be reviewed manually.
-- **Dependency Management:** New dependencies should be evaluated. Keep the stack light and intentional.
-- **Data-Driven:** When adding new content, prefer adding it to JSON data files rather than hardcoding it into components.
-
----
-*Inspired by portfolios that value typography and whitespace. Built for scalability.*
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
