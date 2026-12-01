@@ -1,6 +1,5 @@
 {
   "cleanUrls": true,
-  "_todo_redirects": "Once the old second-site URL is known, add a redirect entry: { \"source\": \"/old-path\", \"destination\": \"/\", \"statusCode\": 301 }",
   "redirects": [],
   "headers": [
     {
