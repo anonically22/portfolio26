@@ -1,0 +1,61 @@
+/*
+ * Design tokens — Update 1 (Host Grotesk, Montserrat, Petit Formal Script, Noto Sans Bengali)
+ */
+
+:root {
+  /* Palette: paper, white, black, purple, stamp-red only */
+  --paper: #F2EFE9;
+  --white: #FFFFFF;
+  --black: #000000;
+  --lily: #7A5B98;
+  --lily-deep: #4A2F6A;
+  --stamp-red: #D1322B;
+
+  /* Hairline rules */
+  --rule: 1px solid var(--black);
+  --rule-inverse: 1px solid rgba(255, 255, 255, 0.35);
+
+  /* Typography */
+  --font-display: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Petit Formal Script", cursive;
+  --font-bengali: "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", sans-serif;
+
+  /* Scale */
+  --text-hero-mobile: clamp(2.4rem, 12vw, 4.5rem);
+  --text-hero-desktop: clamp(3rem, 7.2vw, 8.25rem);
+  --text-section: clamp(2rem, 4.5vw, 3.75rem);
+  --text-section-secondary: clamp(1.8rem, 3.5vw, 2.6rem);
+  --text-project: 1.5rem;
+  --text-entry: 1.4rem;
+  --text-body: 1rem;
+  --text-ui: 0.75rem;
+
+  /* Grid & Insets */
+  --unit: 8px;
+  --frame-inset: 12px;
+  --frame-max: 1400px;
+  --sidebar-width: 220px;
+  --section-pad-y: 56px;
+  --gutter: 24px;
+  --measure: 62ch;
+
+  /* Stamp Tokens */
+  --stamp-hole-r: 4px;
+  --stamp-hole-pitch: 16px;
+  --stamp-pad: 12px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --frame-inset: 20px;
+    --section-pad-y: 88px;
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --section-pad-y: 104px;
+  }
+}

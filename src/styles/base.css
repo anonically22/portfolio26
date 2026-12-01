@@ -1,0 +1,117 @@
+/*
+ * Base resets, box-sizing, overflow prevention, and accessibility defaults.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--black);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--black);
+  background-color: var(--paper);
+  padding: var(--frame-inset);
+  margin: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visible accessible focus ring (never removed) */
+:focus-visible {
+  outline: 2px solid var(--lily);
+  outline-offset: 3px;
+}
+
+/* Alias signature word — Petit Formal Script, used ONLY for anonically22 */
+.alias-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* Editorial links */
+.link-editorial {
+  color: var(--black);
+  text-decoration: underline;
+  text-decoration-color: var(--lily-deep);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: background-color 140ms ease, color 140ms ease, text-decoration-color 140ms ease;
+}
+
+@media (min-width: 960px) {
+  .link-editorial {
+    min-height: 0;
+    padding: 2px 4px;
+    margin: -2px -4px;
+  }
+}
+
+.link-editorial:hover,
+.link-editorial:focus-visible {
+  background-color: var(--lily);
+  color: var(--white);
+  text-decoration-color: var(--white);
+}
+
+.link-editorial--inverse {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--lily);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: background-color 140ms ease, color 140ms ease, text-decoration-color 140ms ease;
+}
+
+@media (min-width: 960px) {
+  .link-editorial--inverse {
+    min-height: 0;
+    padding: 2px 4px;
+    margin: -2px -4px;
+  }
+}
+
+.link-editorial--inverse:hover,
+.link-editorial--inverse:focus-visible {
+  background-color: var(--lily);
+  color: var(--white);
+  text-decoration-color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

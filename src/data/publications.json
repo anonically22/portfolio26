@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Data Handlers and Digital Rights: A Critical Study of the DPDP Act, 2023",
+    "year": "2026",
+    "type": "Book chapter",
+    "published": true,
+    "statusLine": "Jus Scriptum Law Books, 2026",
+    "venue": "Justice, Rights and Governance: Contemporary Legal Issues in India, eds. Dr. Ritu and Dr. Sushila",
+    "identifier": "ISBN 978-81-687078-7-0",
+    "url": null,
+    "summary": "A doctrinal analysis of India's data protection framework under the DPDP Act, 2023 and the DPDP Rules, 2025, examining how it balances individual privacy against State and industry interests."
+  },
+  {
+    "title": "Secure Key Association, Forger Identification and Dealer Forgery Detection for a (t,n) Threshold Setup",
+    "year": "2025",
+    "type": "Conference paper (peer-reviewed)",
+    "published": true,
+    "statusLine": "IEEE REACS 2025",
+    "venue": "IEEE REACS 2025, Gwalior, India",
+    "identifier": "DOI 10.1109/REACS67479.2025.11413338",
+    "url": "https://doi.org/10.1109/REACS67479.2025.11413338",
+    "summary": "Cryptographic work on threshold secret sharing: how to detect forgery when a dealer or participants cheat, and how to strengthen multi-party key systems."
+  },
+  {
+    "title": "Fundamentals of Intellectual Property Rights and Higher Education",
+    "year": "2024",
+    "type": "Book chapter",
+    "published": true,
+    "statusLine": "Academic Integrity, 2024",
+    "venue": "Academic Integrity, ed. Dr. Sambhu Nath Halder, Shimurali Sachinandan College of Education",
+    "identifier": null,
+    "url": null,
+    "summary": "Examining foundational principles of intellectual property rights and their role within academic research and higher education."
+  },
+  {
+    "title": "Advanced Cyber Security Threat Detection and Mitigation Strategies",
+    "year": "Ongoing",
+    "type": "Research in progress",
+    "published": false,
+    "statusLine": "Ongoing research, 2025",
+    "venue": "Supervised by Dr. Anindya Kumar Biswas",
+    "identifier": null,
+    "url": null,
+    "summary": "A look at modern cyberattack vectors and structured mitigation frameworks, with a focus on real-time detection and resilient defences."
+  },
+  {
+    "title": "Intellectual property writing",
+    "year": "Upcoming",
+    "type": "Placeholder",
+    "published": false,
+    "isPlaceholder": true,
+    "statusLine": "Articles and case notes",
+    "venue": null,
+    "identifier": null,
+    "url": null,
+    "summary": "Articles and case notes on IPR are coming here."
+  }
+]

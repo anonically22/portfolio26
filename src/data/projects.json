@@ -1,0 +1,130 @@
+[
+  {
+    "id": "substrack",
+    "title": "SubsTrack",
+    "track": "dev",
+    "featured": true,
+    "kind": "product",
+    "year": "2025",
+    "denomination": "01",
+    "image": "/images/work-substrack.svg",
+    "imageAlt": "SubsTrack dark interface showing recurring subscription ledger and spend analytics.",
+    "summary": "Finds unused subscriptions and shows where recurring spend goes.",
+    "description": "It started as a way to track subscriptions and became a tool for financial awareness. Instead of categorising every purchase, it shows patterns: how small recurring payments add up over time.",
+    "highlights": [
+      "Real-time subscription ledger with chronological tracking of income and expenses.",
+      "Behavioural insights: automated observations on spending growth and patterns.",
+      "Supabase backend with Row-Level Security policies and installable PWA support."
+    ],
+    "stack": ["React", "Supabase", "Framer Motion", "Tailwind"],
+    "links": {
+      "live": { "label": "Live", "url": "https://subs-track-one.vercel.app" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/SubsTrack" },
+      "caseStudy": true
+    }
+  },
+  {
+    "id": "second-look",
+    "title": "Second Look",
+    "track": "dev",
+    "featured": true,
+    "kind": "product",
+    "year": "2026",
+    "denomination": "02",
+    "image": "/images/work-second-look.svg",
+    "imageAlt": "Second Look component intelligence audit interface showing system consistency scores.",
+    "summary": "Audits design systems and catches design drift before it ships.",
+    "description": "Instead of generic UX teardowns, Second Look analyses whole products: component consistency, duplication and hierarchy across pages. A deterministic engine finds the issues, and an AI layer turns them into plain-language summaries.",
+    "highlights": [
+      "Crawls internal pages per domain to detect mismatched component variants.",
+      "Scores consistency, spacing, hierarchy, accessibility and duplication.",
+      "AI interpretation via OpenRouter with report history stored in Supabase."
+    ],
+    "stack": ["React", "Tailwind CSS", "serverless functions", "OpenRouter", "Shadcn"],
+    "links": {
+      "live": { "label": "Live", "url": "https://secondlook-two.vercel.app" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/secondlook" },
+      "caseStudy": true
+    }
+  },
+  {
+    "id": "workbench",
+    "title": "Workbench",
+    "track": "dev",
+    "featured": true,
+    "kind": "product",
+    "year": "2026",
+    "denomination": "03",
+    "image": "/images/work-workbench.svg",
+    "imageAlt": "Workbench brutalist interface displaying browser-based colour, layout, and developer tools.",
+    "summary": "57 hand-built tools for designers and developers, in one place.",
+    "description": "Every tool does one thing, runs entirely in the browser and needs no account. Tools are grouped into Color Lab, Image Shop, Dev Utilities and Layout Tools.",
+    "highlights": [
+      "57 browser tools covering colour, layout, image processing and developer utilities.",
+      "Local-first: no servers, no tracking, no data leaving the machine.",
+      "Lazy-loaded route architecture keeps the first load fast as tools are added."
+    ],
+    "stack": ["React", "Vite", "TypeScript", "Tailwind"],
+    "links": {
+      "live": { "label": "Live", "url": "https://workbench-nine.vercel.app" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/workbench" },
+      "caseStudy": true
+    }
+  },
+  {
+    "id": "peekr",
+    "title": "Peekr",
+    "track": "dev",
+    "featured": false,
+    "kind": "product",
+    "year": "2026",
+    "summary": "Chrome side-panel assistant that browses, clicks, types and scrolls from plain-English tasks.",
+    "stack": ["React", "Zustand", "Vite", "Tailwind CSS", "Chrome Extension APIs"],
+    "links": {
+      "live": null,
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/peekr" }
+    }
+  },
+  {
+    "id": "labthread",
+    "title": "LabThread",
+    "track": "dev",
+    "featured": false,
+    "kind": "client",
+    "year": "2025",
+    "summary": "Portfolio and connection site for a guide aimed at biotech students, built for a client.",
+    "stack": ["React", "Vite", "Tailwind CSS"],
+    "links": {
+      "live": { "label": "Live", "url": "https://labthread.vercel.app" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/labthread" }
+    }
+  },
+  {
+    "id": "mrinjoy-partners",
+    "title": "Mrinjoy Partners",
+    "track": "dev",
+    "featured": false,
+    "kind": "client",
+    "year": "2025",
+    "summary": "Official website for an intellectual property law firm, built as client work.",
+    "stack": ["React", "Vite", "Framer Motion", "Tailwind CSS", "Lucide"],
+    "links": {
+      "live": { "label": "Live", "url": "https://mrinjoypartners.in" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/mrinjoy" }
+    }
+  },
+  {
+    "id": "portfolio-v2",
+    "title": "Portfolio v2",
+    "track": "dev",
+    "featured": false,
+    "kind": "archive",
+    "year": "2025",
+    "summary": "The previous version of this portfolio, kept as an archive.",
+    "stack": ["React", "Tailwind CSS", "Framer Motion", "Lucide"],
+    "links": {
+      "live": { "label": "Archive", "url": "https://anirbaan-sarkar-2025.vercel.app" },
+      "repo": { "label": "GitHub", "url": "https://github.com/anonically22/portfolio25" }
+    }
+  }
+]

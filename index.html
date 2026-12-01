@@ -2,17 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anirbaan Sarkar — Developer, Designer & IPR Researcher</title>
-    <meta name="description" content="Portfolio of Anirbaan Sarkar — full-stack developer, designer, and IPR researcher. Explore projects, publications, playground experiments, and more." />
+    <title>Anirbaan Sarkar | Developer, designer and IPR researcher</title>
+    <meta name="description" content="Full-stack developer and designer building AI-powered web tools, with a law and IPR research focus. Available late 2026." />
     <meta name="author" content="Anirbaan Sarkar" />
+    <link rel="canonical" href="https://anirbaansarkar.vercel.app" />
+
+    <!-- Fonts (U1-1: Host Grotesk, Montserrat, Petit Formal Script, Noto Sans Bengali) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+Bengali:wght@400..700&family=Petit+Formal+Script&display=swap" rel="stylesheet" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Anirbaan Sarkar | Developer, designer and IPR researcher" />
+    <meta property="og:description" content="Full-stack developer and designer building AI-powered web tools, with a law and IPR research focus. Available late 2026." />
+    <meta property="og:url" content="https://anirbaansarkar.vercel.app" />
+    <meta property="og:image" content="https://anirbaansarkar.vercel.app/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@anonically22" />
+    <meta name="twitter:title" content="Anirbaan Sarkar | Developer, designer and IPR researcher" />
+    <meta name="twitter:description" content="Full-stack developer and designer building AI-powered web tools, with a law and IPR research focus. Available late 2026." />
+    <meta name="twitter:image" content="https://anirbaansarkar.vercel.app/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Anirbaan Sarkar",
+      "url": "https://anirbaansarkar.vercel.app",
+      "sameAs": [
+        "https://www.linkedin.com/in/anirbaansarkar",
+        "https://github.com/anonically22",
+        "https://x.com/anonically22"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Techno India University"
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="top" class="specimen-card">
+      <div id="site-nav" class="site-nav-shell"></div>
+      <div class="site-content-col">
+        <main id="main"></main>
+        <footer id="site-footer">
+          <div class="footer-strip">
+            <div class="footer-strip__left">
+              <span>&copy; 2026 Anirbaan Sarkar</span>
+            </div>
+            <div class="footer-strip__right">
+              <a href="/privacy.html" class="link-editorial--inverse">Privacy</a>
+              <button type="button" id="cookie-settings" class="link-editorial--inverse bg-transparent border-0 cursor-pointer">Cookie settings</button>
+              <a href="#top" class="link-editorial--inverse">Back to top</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <noscript>
+      <div style="max-width:600px;margin:2rem auto;padding:1rem;border:1px solid #000;background:#fff;font-family:system-ui,sans-serif;">
+        <h1>Anirbaan Sarkar</h1>
+        <p>Developer, designer and IPR researcher. LL.B. (IPR) at IIT Kharagpur.</p>
+        <p>Email: <a href="mailto:anirbaandsarkar@gmail.com">anirbaandsarkar@gmail.com</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>

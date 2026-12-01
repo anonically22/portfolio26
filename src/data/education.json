@@ -1,0 +1,30 @@
+[
+  {
+    "degree": "LL.B. (3-Year Program), 1st Year",
+    "institution": "Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur",
+    "location": "Kharagpur, WB",
+    "startYear": "2026",
+    "endYear": "2029"
+  },
+  {
+    "degree": "B.Tech in Computer Science",
+    "institution": "Techno India University",
+    "location": "Kolkata, WB",
+    "startYear": "2022",
+    "endYear": "2026",
+    "coursework": "Machine Learning, Deep Learning, Algorithms, Cloud Computing, Networking, Operating Systems",
+    "research": "Cryptographic Forgery Detection in Threshold Key Negotiation (supervised by Dr. Anindya Kumar Biswas)"
+  },
+  {
+    "degree": "Class 12, CBSE",
+    "institution": "Khalsa Model Sr Sec School",
+    "location": "Kolkata, WB",
+    "endYear": "2022"
+  },
+  {
+    "degree": "Class 10, CBSE",
+    "institution": "St. Aloysius Sr Sec School",
+    "location": "Jabalpur, MP",
+    "endYear": "2020"
+  }
+]

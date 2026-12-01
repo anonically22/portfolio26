@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "label": "Technical Strengths",
+      "items": ["AI/ML", "Data Analysis", "Cybersecurity", "System Design", "UI/UX"]
+    },
+    {
+      "label": "Languages",
+      "items": ["Python", "Java", "C++", "JavaScript", "SQL"]
+    },
+    {
+      "label": "Frameworks & Libraries",
+      "items": ["React", "Node.js", "TensorFlow", "Pandas", "Framer Motion"]
+    },
+    {
+      "label": "Tools & Platforms",
+      "items": ["Git", "AWS", "PostgreSQL", "Supabase", "Vercel", "Vite"]
+    },
+    {
+      "label": "Domains",
+      "items": ["Machine Learning", "Deep Learning", "Data Analysis", "Full-Stack Development", "Cryptographic Security", "IP Law", "IT Law"]
+    }
+  ],
+  "certifications": [
+    {
+      "issuer": "Oracle",
+      "title": "Certified Data Science Professional (Cloud Infrastructure)",
+      "year": "2025"
+    },
+    {
+      "issuer": "IBM",
+      "title": "Exploratory Data Analysis for Machine Learning",
+      "year": "2026"
+    }
+  ]
+}

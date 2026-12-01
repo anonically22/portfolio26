@@ -1,0 +1,18 @@
+{
+  "heading": "What I do",
+  "intro": "Engineering and design on one side, legal research on the other. I work where they meet.",
+  "columns": [
+    {
+      "title": "Build",
+      "text": "Full-stack web apps and AI-powered tools. I care about performance, security and interfaces that stay out of the way."
+    },
+    {
+      "title": "Design",
+      "text": "Interfaces, interaction design and working prototypes, taken from idea to a finished product you can use on day one."
+    },
+    {
+      "title": "Research",
+      "text": "Intellectual property law, plus cybersecurity research. I look at how ownership, licensing and privacy rules apply to the software people ship."
+    }
+  ]
+}
