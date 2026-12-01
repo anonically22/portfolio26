@@ -2,6 +2,7 @@ import './styles/index.css';
 import { buildNav, initActiveTracking } from './js/nav.js';
 import { initConsent } from './js/consent.js';
 import { initHeroLily } from './js/lily.js';
+import { initWipBanner } from './js/wipBanner.js';
 import {
   renderHero,
   renderWork,
@@ -26,8 +27,10 @@ async function loadJSON(name) {
 async function init() {
   const main = document.getElementById('main');
 
-  // Privacy page has no #main specimen sections; just initialize consent
+  // Privacy page has no #main specimen sections; mount WIP banner and initialize consent
   if (!main) {
+    const linksData = await loadJSON('links');
+    initWipBanner(linksData?.archive);
     initConsent();
     return;
   }
@@ -67,6 +70,9 @@ async function init() {
     initConsent();
     return;
   }
+
+  // Top under-construction banner
+  initWipBanner(links?.archive);
 
   // Navigation shell (sticky left sidebar >=960px, topbar + overlay menu <960px)
   const navShell = document.getElementById('site-nav');
