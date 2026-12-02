@@ -1,29 +1,34 @@
 {
   "title": "Anirbaan Sarkar | Developer, designer and IPR researcher",
-  "description": "Full-stack developer and designer building AI-powered web tools, with a law and IPR research focus. Available late 2026.",
+  "description": "Full-stack developer and designer building AI-powered web tools, with a law and IPR research focus.",
   "url": "https://anirbaansarkar.vercel.app",
   "ogImage": "/og-image.png",
   "locale": "en_IN",
   "hero": {
     "firstName": "Anirbaan",
     "lastName": "Sarkar",
-    "bengaliName": "অনির্বাণ",
+    "plateLabel": "01 / GARDEN",
+    "plateSub": "spider lily type",
+    "coordinates": "22.57° N, 88.36° E",
+    "folioLabel": "PORTFOLIO · 2026",
     "role": "Developer, designer and IPR researcher.",
     "supporting": "I build software, and I study the rules it lives under.",
     "aliasPrefix": "Software work lives under my alias,",
     "alias": "anonically22",
     "primaryAction": { "label": "See my work", "href": "#work" },
     "secondaryAction": { "label": "Read my research", "href": "#research" },
-    "availability": "Available for freelance and full-time roles from late 2026",
     "stripName": "Anirbaan Sarkar"
   },
   "microcopy": {
+    "workIntro": "Software I design and build, published as anonically22. More projects are on the way.",
     "lightboxClose": "Close",
     "menuOpen": "Menu",
     "menuClose": "Close",
-    "imageUnavailable": "Image unavailable",
+    "imageUnavailable": "Preview coming",
     "emptyResearch": "Nothing here yet.",
-    "copiedEmail": "Copied"
+    "copiedEmail": "Copied",
+    "copyFallback": "Press Ctrl or Cmd + C",
+    "hiddenTitle": "Still developing..."
   },
   "footer": {
     "copyright": "© 2026 Anirbaan Sarkar",

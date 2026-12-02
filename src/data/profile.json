@@ -1,5 +1,6 @@
 {
   "name": "Anirbaan Sarkar",
+  "avatarAlt": "Portrait of Anirbaan Sarkar",
   "handles": ["anirbaan", "anonically22"],
   "headline": "Developer, designer and IPR researcher.",
   "location": "Kolkata, India",
@@ -9,6 +10,7 @@
     "paragraphs": [
       "I'm Anirbaan. I study law with a focus on intellectual property, and I research and write about data protection, IPR and cybersecurity.",
       "I also build software. That work lives under the alias {{ALIAS}}, where I design and ship web products and AI tools.",
+      "I also take photographs; a selection is further down.",
       "This site holds both: the formal and personal side here, and the projects as they get added. I'm looking for freelance projects and full-time roles from late 2026."
     ],
     "alias": "anonically22",

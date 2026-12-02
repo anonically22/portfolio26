@@ -2,6 +2,8 @@
  * wipBanner.js — dismissible top under-construction banner linking to the 2025 portfolio.
  */
 
+export const SHOW_CONSTRUCTION_BANNER = true;
+
 const STORAGE_KEY = 'wip-banner-dismissed';
 
 const ARROW_UP_RIGHT_SVG = `
@@ -17,11 +19,14 @@ const CLOSE_SVG = `
   </svg>`;
 
 /**
- * Mounts the sitewide WIP banner at the top of `document.body` unless dismissed this session.
+ * Mounts the sitewide WIP banner at the top of `document.body` unless disabled or dismissed.
  * @param {string} archiveUrl - Destination URL for the previous portfolio.
  */
 export function initWipBanner(archiveUrl) {
-  if (!archiveUrl) return;
+  if (!SHOW_CONSTRUCTION_BANNER || !archiveUrl) {
+    document.documentElement.style.setProperty('--wip-offset', '0px');
+    return;
+  }
 
   try {
     if (sessionStorage.getItem(STORAGE_KEY) === 'true') return;
@@ -55,6 +60,11 @@ export function initWipBanner(archiveUrl) {
 
   banner.querySelector('#wip-banner-link').href = archiveUrl;
 
+  const updateOffset = () => {
+    const h = banner.isConnected ? banner.offsetHeight : 0;
+    document.documentElement.style.setProperty('--wip-offset', `${h}px`);
+  };
+
   banner.querySelector('#wip-banner-dismiss').addEventListener('click', () => {
     try {
       sessionStorage.setItem(STORAGE_KEY, 'true');
@@ -62,7 +72,14 @@ export function initWipBanner(archiveUrl) {
       // Ignore storage write errors.
     }
     banner.remove();
+    document.documentElement.style.setProperty('--wip-offset', '0px');
   });
 
   document.body.prepend(banner);
+  updateOffset();
+
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(updateOffset);
+    ro.observe(banner);
+  }
 }

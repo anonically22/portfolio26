@@ -1,10 +1,10 @@
 import './styles/index.css';
 import { buildNav, initActiveTracking } from './js/nav.js';
 import { initConsent } from './js/consent.js';
-import { initHeroLily } from './js/lily.js';
+import { renderHero, initHeroInteractions } from './js/hero.js';
 import { initWipBanner } from './js/wipBanner.js';
+import photosManifest from './generated/photos.json';
 import {
-  renderHero,
   renderWork,
   renderWhatIDo,
   renderAbout,
@@ -13,6 +13,14 @@ import {
   renderSeigaihaDivider,
   renderContactAndFooter,
 } from './js/render.js';
+import {
+  initCommandPalette,
+  initPhotoDevelop,
+  initGridOverlay,
+  initStampTilt,
+  initTabTitle,
+  initConsoleHello,
+} from './js/interactions.js';
 
 async function loadJSON(name) {
   try {
@@ -26,12 +34,22 @@ async function loadJSON(name) {
 
 async function init() {
   const main = document.getElementById('main');
+  const isPhotographyRoute = document.body.dataset.page === 'photography';
 
-  // Privacy page has no #main specimen sections; mount WIP banner and initialize consent
+  // Non-home routes (privacy.html, photography.html)
   if (!main) {
-    const linksData = await loadJSON('links');
+    const [linksData, siteData] = await Promise.all([loadJSON('links'), loadJSON('site')]);
     initWipBanner(linksData?.archive);
     initConsent();
+    initTabTitle(siteData?.microcopy?.hiddenTitle || 'Still developing...');
+
+    if (isPhotographyRoute) {
+      const photoRoot = document.getElementById('photography-page-root');
+      if (photoRoot) {
+        renderPhotography(photoRoot, photosManifest, siteData?.microcopy, { showAll: true });
+        initPhotoDevelop(photoRoot);
+      }
+    }
     return;
   }
 
@@ -42,13 +60,11 @@ async function init() {
     projects,
     whatIDo,
     publications,
-    photography,
     experience,
     education,
     skills,
     hobbies,
     links,
-    lilyCells,
   ] = await Promise.all([
     loadJSON('site'),
     loadJSON('sections'),
@@ -56,13 +72,11 @@ async function init() {
     loadJSON('projects'),
     loadJSON('what-i-do'),
     loadJSON('publications'),
-    loadJSON('photography'),
     loadJSON('experience'),
     loadJSON('education'),
     loadJSON('skills'),
     loadJSON('hobbies'),
     loadJSON('links'),
-    loadJSON('lily-cells'),
   ]);
 
   if (!sections) {
@@ -71,26 +85,22 @@ async function init() {
     return;
   }
 
-  // Top under-construction banner
+  // Top under-construction banner (controlled by SHOW_CONSTRUCTION_BANNER in wipBanner.js)
   initWipBanner(links?.archive);
 
   // Navigation shell (sticky left sidebar >=960px, topbar + overlay menu <960px)
   const navShell = document.getElementById('site-nav');
   if (navShell) buildNav(navShell, sections, site, profile);
 
-  // Page order per U1-4:
-  // 1. Home (hero)
+  // 1. Home (hero: Montserrat wordmark + woven spider lily + craft stamps)
   const heroEl = document.createElement('section');
   heroEl.id = 'home';
+  heroEl.className = 'hero-section';
   renderHero(heroEl, site);
   main.appendChild(heroEl);
+  const heroCtrl = initHeroInteractions(heroEl);
 
-  const heroCanvas = heroEl.querySelector('#hero-lily-canvas');
-  if (heroCanvas && lilyCells) {
-    initHeroLily(heroCanvas, lilyCells);
-  }
-
-  // 2. Work (software as anonically22)
+  // 2. Work
   const workEl = document.createElement('section');
   workEl.id = 'work';
   workEl.className = 'section-band';
@@ -108,21 +118,21 @@ async function init() {
   const aboutEl = document.createElement('section');
   aboutEl.id = 'about';
   aboutEl.className = 'section-band';
-  renderAbout(aboutEl, profile, { experience, education, skills, hobbies }, lilyCells);
+  renderAbout(aboutEl, profile, { experience, education, skills, hobbies });
   main.appendChild(aboutEl);
 
-  // 5. Writing and research (secondary, quieter)
+  // 5. Writing and research
   const researchEl = document.createElement('section');
   researchEl.id = 'research';
   researchEl.className = 'section-band';
   renderResearch(researchEl, publications, site?.microcopy);
   main.appendChild(researchEl);
 
-  // 6. Photography (secondary, quieter black panel)
+  // 6. Photography (featured sheet from generated manifest)
   const photoEl = document.createElement('section');
   photoEl.id = 'photography';
   photoEl.className = 'section-band';
-  renderPhotography(photoEl, photography, site?.microcopy);
+  renderPhotography(photoEl, photosManifest, site?.microcopy, { showAll: false });
   main.appendChild(photoEl);
 
   // Subtle Seigaiha divider before Contact
@@ -132,19 +142,59 @@ async function init() {
   renderSeigaihaDivider(dividerEl);
   main.appendChild(dividerEl);
 
-  // 7. Contact + Footer strip (always last)
+  // 7. Contact + Footer strip
   const contactEl = document.createElement('section');
   contactEl.id = 'contact';
   contactEl.className = 'contact-block';
   const footerEl = document.getElementById('site-footer');
-  renderContactAndFooter(contactEl, footerEl, links, profile, site);
+  const contactCtrl = renderContactAndFooter(contactEl, footerEl, links, profile, site);
   main.appendChild(contactEl);
 
   // Wire DPDP consent after #cookie-settings exists in DOM
   initConsent();
 
-  // Active nav marker tracking
+  // Active nav marker tracking (P2-3)
   initActiveTracking(sections);
+
+  // Micro-interactions (P1 & P2)
+  initPhotoDevelop(photoEl);
+  const gridCtrl = initGridOverlay();
+  initStampTilt(workEl);
+  initTabTitle(site?.microcopy?.hiddenTitle || 'Still developing...');
+  initConsoleHello(links?.github);
+
+  const smoothScroll = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  initCommandPalette({
+    sections,
+    projects: projects || [],
+    links: links || {},
+    totalPhotos: photosManifest?.totalCount || 0,
+    onCopyEmail: () => {
+      contactEl.scrollIntoView({ behavior: smoothScroll() });
+      contactCtrl?.triggerCopy?.();
+    },
+    onToggleGrid: () => gridCtrl.toggle(),
+    onViewAllProjects: () => {
+      const btn = document.getElementById('toggle-all-projects');
+      const list = document.getElementById('all-projects-list');
+      if (btn && list && list.hidden) btn.click();
+      (list || workEl).scrollIntoView({ behavior: smoothScroll() });
+    },
+    onFocusGarden: () => {
+      heroEl.scrollIntoView({ behavior: smoothScroll() });
+      heroCtrl?.focusGarden?.();
+    },
+    onResetGarden: () => {
+      heroEl.scrollIntoView({ behavior: smoothScroll() });
+      heroCtrl?.resetGarden?.();
+    },
+    onToggleColours: () => {
+      heroEl.scrollIntoView({ behavior: smoothScroll() });
+      heroCtrl?.toggleColours?.();
+    },
+  });
 }
 
 init();

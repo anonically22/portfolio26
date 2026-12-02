@@ -131,6 +131,7 @@ function scanFile(filePath) {
   const flagged = matches.filter(u =>
     !allowedURLs.has(u) &&
     !u.startsWith('https://schema.org') &&
+    !u.startsWith('http://www.w3.org/2000/svg') &&
     !u.startsWith('https://fonts.googleapis.com') &&
     !u.startsWith('https://fonts.gstatic.com') &&
     !u.includes('vite.dev'),

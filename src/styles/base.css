@@ -1,5 +1,5 @@
 /*
- * Base resets, box-sizing, overflow prevention, and accessibility defaults.
+ * Base resets, box-sizing, overflow prevention, selection, and accessibility defaults.
  */
 
 *,
@@ -12,7 +12,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--paper);
-  color: var(--black);
+  color: var(--ink);
   overflow-x: clip;
 }
 
@@ -21,7 +21,7 @@ body {
   font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.55;
-  color: var(--black);
+  color: var(--ink);
   background-color: var(--paper);
   padding: var(--frame-inset);
   margin: 0;
@@ -30,9 +30,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+::selection {
+  background: var(--coral);
+  color: var(--paper);
+}
+
 /* Visible accessible focus ring (never removed) */
 :focus-visible {
-  outline: 2px solid var(--lily);
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 3px;
+}
+
+/* Light focus ring on dark (--ink) sections */
+.photo-panel :focus-visible,
+.contact-block :focus-visible,
+.footer-strip :focus-visible,
+.wip-banner :focus-visible {
+  outline: 2px solid var(--blush);
   outline-offset: 3px;
 }
 
@@ -44,19 +58,36 @@ body {
   white-space: nowrap;
 }
 
-/* Editorial links */
+/* Editorial links with P2-2 left-to-right underline draw */
 .link-editorial {
-  color: var(--black);
-  text-decoration: underline;
-  text-decoration-color: var(--lily-deep);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  position: relative;
+  color: var(--teal-deep);
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1.5px;
+  background-position: 0 calc(100% - 1px);
+  background-repeat: no-repeat;
   padding: 4px 6px;
   margin: -4px -6px;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 44px;
-  transition: background-color 140ms ease, color 140ms ease, text-decoration-color 140ms ease;
+  transition: background-color 140ms var(--ease-ui), color 140ms var(--ease-ui);
+}
+
+.link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-ui);
+  pointer-events: none;
 }
 
 @media (min-width: 960px) {
@@ -65,27 +96,55 @@ body {
     padding: 2px 4px;
     margin: -2px -4px;
   }
+
+  .link-editorial::after {
+    left: 4px;
+    right: 4px;
+    bottom: 1px;
+  }
 }
 
 .link-editorial:hover,
 .link-editorial:focus-visible {
-  background-color: var(--lily);
-  color: var(--white);
-  text-decoration-color: var(--white);
+  background-color: var(--teal-deep);
+  color: var(--paper);
+  background-image: none;
+}
+
+.link-editorial:hover::after,
+.link-editorial:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .link-editorial--inverse {
-  color: var(--white);
-  text-decoration: underline;
-  text-decoration-color: var(--lily);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  position: relative;
+  color: var(--paper);
+  text-decoration: none;
+  background-image: linear-gradient(var(--blush), var(--blush));
+  background-size: 100% 1.5px;
+  background-position: 0 calc(100% - 1px);
+  background-repeat: no-repeat;
   padding: 4px 6px;
   margin: -4px -6px;
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   min-height: 44px;
-  transition: background-color 140ms ease, color 140ms ease, text-decoration-color 140ms ease;
+  transition: background-color 140ms var(--ease-ui), color 140ms var(--ease-ui);
+}
+
+.link-editorial--inverse::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+  height: 1.5px;
+  background-color: var(--paper);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-ui);
+  pointer-events: none;
 }
 
 @media (min-width: 960px) {
@@ -94,19 +153,43 @@ body {
     padding: 2px 4px;
     margin: -2px -4px;
   }
+
+  .link-editorial--inverse::after {
+    left: 4px;
+    right: 4px;
+    bottom: 1px;
+  }
 }
 
 .link-editorial--inverse:hover,
 .link-editorial--inverse:focus-visible {
-  background-color: var(--lily);
-  color: var(--white);
-  text-decoration-color: var(--white);
+  background-color: var(--teal-deep);
+  color: var(--paper);
+  background-image: none;
+}
+
+.link-editorial--inverse:hover::after,
+.link-editorial--inverse:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.link-arrow {
+  display: inline-block;
+  transition: transform 220ms var(--ease-ui);
+}
+
+a:hover .link-arrow,
+a:focus-visible .link-arrow,
+button:hover .link-arrow,
+button:focus-visible .link-arrow {
+  transform: translateX(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {

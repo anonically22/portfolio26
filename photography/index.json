@@ -1,0 +1,77 @@
+{
+  "featuredLimit": 8,
+  "photos": [
+    {
+      "file": "place-01.jpg",
+      "place": "Place 1",
+      "year": 2025,
+      "alt": "Minimalist horizon and sun geometric print standing in for photograph 1.",
+      "featured": true,
+      "order": 1,
+      "value": 22
+    },
+    {
+      "file": "place-02.jpg",
+      "place": "Place 2",
+      "year": 2025,
+      "alt": "Window frame over concentric teal ripples and coral center standing in for photograph 2.",
+      "featured": true,
+      "order": 2,
+      "value": 58
+    },
+    {
+      "file": "place-03.jpg",
+      "place": "Place 3",
+      "year": 2025,
+      "alt": "Ruled teal field with centered concentric circle standing in for photograph 3.",
+      "featured": true,
+      "order": 3,
+      "value": 94
+    },
+    {
+      "file": "place-04.jpg",
+      "place": "Place 4",
+      "year": 2025,
+      "alt": "Architectural facade study with five vertical bays standing in for photograph 4.",
+      "featured": true,
+      "order": 4,
+      "value": 12
+    },
+    {
+      "file": "place-05.jpg",
+      "place": "Place 5",
+      "year": 2025,
+      "alt": "Twelve-spoke bicycle wheel study on paper stock standing in for photograph 5.",
+      "featured": true,
+      "order": 5,
+      "value": 36
+    },
+    {
+      "file": "place-06.jpg",
+      "place": "Place 6",
+      "year": 2025,
+      "alt": "Vertical monsoon line pattern framing a paper circle standing in for photograph 6.",
+      "featured": true,
+      "order": 6,
+      "value": 70
+    },
+    {
+      "file": "place-07.jpg",
+      "place": "Place 7",
+      "year": 2025,
+      "alt": "Two angular silhouettes beneath a coral sun standing in for photograph 7.",
+      "featured": true,
+      "order": 7,
+      "value": 45
+    },
+    {
+      "file": "place-08.jpg",
+      "place": "Place 8",
+      "year": 2025,
+      "alt": "Four-quadrant tonal print in ink, teal, paper, and coral standing in for photograph 8.",
+      "featured": true,
+      "order": 8,
+      "value": 18
+    }
+  ]
+}
